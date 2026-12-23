@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { api, apiJson, apiPaginated, apiArray, getAuthToken } from "../helpers/setup.js";
 
-const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38001";
+const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38101";
 
 describe("Offers", () => {
   let offerId: number;

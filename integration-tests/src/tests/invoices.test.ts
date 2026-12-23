@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { api, apiJson, apiPaginated, apiArray, getAuthToken } from "../helpers/setup.js";
 
-const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38001";
+const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38101";
 
 describe("Invoices", () => {
   let invoiceId: number;
@@ -25,7 +25,7 @@ describe("Invoices", () => {
       method: "POST",
       body: JSON.stringify({
         person: { type: "Person", first_name: "InvTest", last_name: "Cust", email: `inv-${Date.now()}@example.com`, rate_group_id: rateGroupId, hidden: false, comment: "" },
-        tags: [], phone_numbers: [], addresses: [{ city: "Test", country: "CH", zip: 8000, street: "Str 1" }],
+        tags: [], phone_numbers: [], addresses: [{ city: "Test", country: "CH", zip: 8000, street: "Str", street_number: "1" }],
       }),
     });
     const person = (await personRes.json()) as { id: number; addresses: { id: number }[] };

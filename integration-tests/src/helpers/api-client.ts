@@ -1,7 +1,7 @@
 import createClient from "openapi-fetch";
 import type { paths } from "../types/api.js";
 
-const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38001";
+const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38101";
 
 export function createApiClient(token?: string) {
   return createClient<paths>({

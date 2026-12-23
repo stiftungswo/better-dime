@@ -28,11 +28,26 @@ describe("Pagination", () => {
     expect(body.data.length).toBeLessThanOrEqual(1);
   });
 
-  it("supports ransack search params", async () => {
-    const { status } = await apiJson(
-      "/v2/employees?q[first_name_cont]=Zivi",
+  it("filters with filterSearch", async () => {
+    const { status, body } = await apiJson<PaginatedResponse<{ email: string }>>(
+      "/v2/employees?filterSearch=zivi@example.com",
     );
 
     expect(status).toBe(200);
+    expect(body.data.map((employee) => employee.email)).toEqual(["zivi@example.com"]);
+  });
+
+  it("sorts with orderByTag and orderByDir", async () => {
+    const ids = async (direction: string) => {
+      const { body } = await apiJson<PaginatedResponse<{ id: number }>>(
+        `/v2/employees?orderByTag=id&orderByDir=${direction}&filterSearch=example.com`,
+      );
+      return body.data.map((employee) => employee.id);
+    };
+
+    const ascending = await ids("asc");
+    expect(ascending.slice(0, 3)).toEqual([1, 2, 3]);
+    const descending = await ids("desc");
+    expect(descending).toEqual([...descending].sort((a, b) => b - a));
   });
 });

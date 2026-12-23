@@ -1,8 +1,10 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { signIn } from "../helpers/auth.js";
 import { api, apiPaginated, apiArray } from "../helpers/setup.js";
+import { createCustomer, createEffort, createProject } from "../helpers/fixtures.js";
+import { download, findRow, readPdf, readXlsx } from "../helpers/files.js";
 
-const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38001";
+const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38101";
 
 let token: string;
 
@@ -32,17 +34,14 @@ describe("PDF exports", () => {
   });
 
   describe("Project effort report", () => {
-    it("GET /v2/projects/:id/effort_report.pdf returns a PDF", async () => {
-      const projects = await apiPaginated<{ id: number }>("/v2/projects");
-      expect(projects.data.length).toBeGreaterThan(0);
-      const id = projects.data[0].id;
+    it("GET /v2/projects/:id/effort_report.pdf lists the project's efforts", async () => {
+      const project = await createProject();
+      await createEffort(project, "2026-03-02", 150);
 
-      const res = await fetch(exportUrl(`/v2/projects/${id}/effort_report.pdf`));
+      const text = await readPdf(await download(`/v2/projects/${project.id}/effort_report.pdf`));
 
-      expect(res.status).toBe(200);
-      expect(res.headers.get("content-type")).toContain("application/pdf");
-      const body = await res.arrayBuffer();
-      expect(body.byteLength).toBeGreaterThan(0);
+      expect(text).toContain(project.name);
+      expect(text).toContain("02.03.2026 Fixture position 2.5");
     });
   });
 
@@ -182,6 +181,29 @@ describe("Excel exports", () => {
       const body = await res.arrayBuffer();
       expect(body.byteLength).toBeGreaterThan(0);
     });
+  });
+});
+
+describe("Customer export", () => {
+  it("GET /v2/customers/export.xlsx contains the filtered customer", async () => {
+    const customer = await createCustomer();
+    const rows = await readXlsx(await download("/v2/customers/export.xlsx", { filterSearch: customer.lastName }));
+
+    expect(rows).toHaveLength(2);
+    expect(findRow(rows, "Name", `Petra ${customer.lastName}`)).toMatchObject({
+      Typ: "Person",
+      "Strasse + Nr": "Fixturestrasse 12a",
+      "Plz + Ort": "8000 Teststadt",
+    });
+  });
+
+  it("GET /v2/customers/export.text contains the filtered customer's email", async () => {
+    const customer = await createCustomer();
+    const res = await download("/v2/customers/export.text", { filterSearch: customer.lastName });
+
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/plain");
+    expect((await res.text()).trim()).toBe(`${customer.lastName.replace(" ", "-")}@example.com`);
   });
 });
 
