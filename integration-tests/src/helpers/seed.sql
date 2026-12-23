@@ -46,11 +46,12 @@ ON DUPLICATE KEY UPDATE
   archived = VALUES(archived),
   updated_at = NOW();
 
-INSERT INTO global_settings (id, sender_name, sender_street, sender_zip, sender_city, sender_phone, sender_mail, sender_vat, sender_bank, sender_web, service_order_comment, sender_bank_detail, sender_bank_iban, sender_bank_bic, created_at, updated_at)
-VALUES (1, 'Test GmbH', 'Teststrasse 1', '8000', 'Teststadt', '+41 44 000 00 00', 'info@test.example.com', 'CHE-000.000.000', 'Testbank AG', 'https://test.example.com', 'Test comment', 'BC 1234', 'CH00 0000 0000 0000 0000 0', 'TESTCHZZ', NOW(), NOW())
+INSERT INTO global_settings (id, sender_name, sender_street, sender_street_number, sender_zip, sender_city, sender_phone, sender_mail, sender_vat, sender_bank, sender_web, service_order_comment, sender_bank_detail, sender_bank_iban, sender_bank_bic, created_at, updated_at)
+VALUES (1, 'Test GmbH', 'Teststrasse', '1', '8000', 'Teststadt', '+41 44 000 00 00', 'info@test.example.com', 'CHE-000.000.000', 'Testbank AG', 'https://test.example.com', 'Test comment', 'BC 1234', 'CH00 0000 0000 0000 0000 0', 'TESTCHZZ', NOW(), NOW())
 ON DUPLICATE KEY UPDATE
   sender_name = VALUES(sender_name),
   sender_street = VALUES(sender_street),
+  sender_street_number = VALUES(sender_street_number),
   sender_zip = VALUES(sender_zip),
   sender_city = VALUES(sender_city),
   sender_phone = VALUES(sender_phone),

@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { api, apiJson, apiPaginated, apiArray } from "../helpers/setup.js";
 import { signIn } from "../helpers/auth.js";
 
-const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38001";
+const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38101";
 
 describe("Employees", () => {
   let createdId: number;

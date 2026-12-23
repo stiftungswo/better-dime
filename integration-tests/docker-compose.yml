@@ -1,0 +1,52 @@
+# Self-contained stack for the integration tests, started by run.sh.
+# The database lives in memory and is gone after the run. This stack never uses the
+# development database in ../database, and it can run next to the development stack.
+name: dime-integration
+
+services:
+  apir:
+    image: dime-integration-apir
+    build:
+      context: ../apir
+      dockerfile: dev.Dockerfile
+      args:
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
+    working_dir: /apir
+    volumes:
+      - ../apir:/apir
+    command: >
+      bash -c "(bundle check || bundle install)
+      && bin/rails db:create db:schema:load
+      && bin/rails server -p 8000 -b 0.0.0.0"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-38101}:8000"
+    environment:
+      RAILS_ENV: development
+      # Both are set so that a local .env can never point the schema load at another database.
+      DATABASE_URL: mysql2://root@mysql/dime
+      DATABASE_HOST: mysql
+      DATABASE_USERNAME: root
+      DATABASE_PASSWORD: ""
+      DEVISE_JWT_SECRET_KEY: integration-tests-jwt-secret-key-0123456789
+      DEVISE_SECRET_KEY: integration-tests-secret-key-0123456789
+      # The password hashes in seed.sql are created without a pepper.
+      DEVISE_PEPPER: ""
+      PIDFILE: /tmp/server.pid
+
+  mysql:
+    image: mysql:8.1
+    command: mysqld --sql_mode="NO_ENGINE_SUBSTITUTION"
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "1"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      # TCP, because the temporary server during initialisation only listens on the socket.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 2s
+      timeout: 5s
+      retries: 60

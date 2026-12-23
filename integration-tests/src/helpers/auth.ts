@@ -1,4 +1,4 @@
-const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38001";
+const BASE_URL = process.env.API_BASE_URL ?? "http://localhost:38101";
 
 const SEED_ADMIN = { email: "zivi@example.com", password: "123456" };
 
