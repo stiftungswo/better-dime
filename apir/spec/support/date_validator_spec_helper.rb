@@ -13,6 +13,20 @@ RSpec.shared_examples_for "ending is after beginning" do
       it "is invalid" do
         expect(has_error).to be true
       end
+
+      {
+        de: "muss am oder nach dem 24.12.2026 liegen",
+        en: "must be on or after 2026-12-24",
+        fr: "doit être égale ou postérieure au 24.12.2026"
+      }.each do |locale, message|
+        context "with locale #{locale}" do
+          let(:beginning) { Date.new(2026, 12, 24) }
+
+          it "has a readable message" do
+            I18n.with_locale(locale) { expect(subject.errors[:ending]).to include(message) }
+          end
+        end
+      end
     end
 
     context "when ending is after beginning" do

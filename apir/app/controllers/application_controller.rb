@@ -10,4 +10,8 @@ class ApplicationController < ActionController::API
   rescue_from ValidationError do |e|
     render json: e.to_h, status: :unprocessable_content
   end
+
+  rescue_from AuthorizationError do
+    render json: { error: I18n.t("devise.failure.unauthenticated") }, status: :unauthorized
+  end
 end

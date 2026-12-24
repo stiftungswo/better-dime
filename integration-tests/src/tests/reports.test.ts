@@ -132,6 +132,20 @@ describe("PDF reports (token param auth)", () => {
     expect(text).toContain("2.5 h * 120.0 CHF / h 300.00");
   });
 
+  it("GET /v2/reports/project_report/:id.pdf adds up several efforts of a day in one line", async () => {
+    const project = await createProject();
+    await createEffort(project, "2026-03-02", 60);
+    await createEffort(project, "2026-03-02", 90);
+    await createEffort(project, "2026-03-03", 30);
+
+    const text = await readPdf(
+      await download(`/v2/reports/project_report/${project.id}.pdf`, { from: "2026-03-01", to: "2026-03-31" }),
+    );
+
+    expect(text.match(/0[23]\.03\.2026 \d+\.\d/g)).toEqual(["02.03.2026 2.5", "03.03.2026 0.5"]);
+    expect(text).toContain("3.0 h * 120.0 CHF / h 360.00");
+  });
+
   it.skip("GET /v2/reports/:id.pdf returns a PDF — route exists but action is not implemented", async () => {
     const projects = await apiPaginated<{ id: number }>("/v2/projects");
     expect(projects.data.length).toBeGreaterThan(0);

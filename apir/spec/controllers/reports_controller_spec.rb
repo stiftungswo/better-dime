@@ -13,5 +13,12 @@ RSpec.describe V2::ReportsController, type: :controller do
       get :employees_project_report, format: :json
       expect(response).to have_http_status(:unauthorized)
     end
+
+    it "returns unauthorized for #project_report (pdf) with an invalid token" do
+      get :project_report, format: :pdf, params: { id: 1, token: "garbage" }
+
+      expect(response).to have_http_status(:unauthorized)
+      expect(response.parsed_body).to eq("error" => I18n.t("devise.failure.unauthenticated"))
+    end
   end
 end

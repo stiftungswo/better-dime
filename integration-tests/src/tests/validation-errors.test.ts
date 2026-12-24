@@ -17,6 +17,19 @@ describe("Validation errors", () => {
     });
   });
 
+  it("returns a readable message for an invoice that ends before it begins", async () => {
+    const { status, body } = await apiJson("/v2/invoices", {
+      method: "POST",
+      body: JSON.stringify(invoicePayload(await createProject(), { beginning: "2026-01-31", ending: "2026-01-01" })),
+    });
+
+    expect(status).toBe(422);
+    expect(body).toEqual({
+      errors: { ending: ["muss am oder nach dem 31.01.2026 liegen"] },
+      human_readable_descriptions: ["Ending muss am oder nach dem 31.01.2026 liegen"],
+    });
+  });
+
   it("returns the errors by attribute for an invalid person", async () => {
     const { status, body } = await apiJson("/v2/people", {
       method: "POST",

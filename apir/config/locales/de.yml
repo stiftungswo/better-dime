@@ -101,3 +101,10 @@ de:
   project_description: "Projektbeschrieb"
   current_language: "de"
   effort_period: "Aufwandszeitraum"
+  errors:
+    messages:
+      invalid_date: "ist kein gültiges Datum"
+      on_or_after: "muss am oder nach dem %{restriction} liegen"
+  validates_timeliness:
+    error_value_formats:
+      date: "%d.%m.%Y"
