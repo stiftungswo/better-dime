@@ -10,7 +10,7 @@
   "devDependencies": {
     "@types/node": "^26.0.0",
     "fflate": "^0.8.4",
-    "openapi-fetch": "^0.13.0",
+    "openapi-fetch": "^0.17.0",
     "openapi-typescript": "^7.6.1",
     "typescript": "^5.7.0",
     "unpdf": "^3.1.0",
