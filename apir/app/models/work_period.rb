@@ -11,6 +11,6 @@ class WorkPeriod < ApplicationRecord
 
   validates :beginning, :ending, :pensum, :yearly_vacation_budget, presence: true
   validates :pensum, numericality: { only_integer: true, greater_than: 0 }
-  validates :beginning, :ending, timeliness: { type: :date }
-  validates :ending, timeliness: { on_or_after: :beginning }
+  validates :beginning, timeliness: { type: :date }
+  validates :ending, timeliness: { type: :date, on_or_after: :beginning }
 end

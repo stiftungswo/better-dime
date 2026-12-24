@@ -36,3 +36,10 @@ en:
   time:
     formats:
       default: "%Y-%m-%d %H:%M:%S"
+  errors:
+    messages:
+      invalid_date: "is not a valid date"
+      on_or_after: "must be on or after %{restriction}"
+  validates_timeliness:
+    error_value_formats:
+      date: "%Y-%m-%d"

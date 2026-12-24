@@ -17,8 +17,8 @@ class Invoice < ApplicationRecord
   accepts_nested_attributes_for :invoice_costgroup_distributions, allow_destroy: true
 
   validates :accountant, :address, :description, :beginning, :ending, :name, presence: true
-  validates :beginning, :ending, timeliness: { type: :date }
-  validates :ending, timeliness: { on_or_after: :beginning }
+  validates :beginning, timeliness: { type: :date }
+  validates :ending, timeliness: { type: :date, on_or_after: :beginning }
   validates :fixed_price, numericality: { only_integer: true }, if: -> { fixed_price.present? }
   validates :fixed_price_vat, numericality: { greater_than_or_equal_to: 0 }, if: -> { fixed_price_vat.present? }
 

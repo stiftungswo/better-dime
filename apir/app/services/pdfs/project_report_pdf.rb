@@ -103,10 +103,9 @@ module Pdfs
       ]
 
       effort_dates.each do |date|
-        efforts_in_range.select { |e| e.date == date }.each do |effort|
-          same_positions = efforts_in_range.select do |e|
-            e.date == date && e.position_id == effort.position_id && e.employee == effort.employee
-          end
+        # One line per employee and position, with the hours of the day added up.
+        efforts_in_range.select { |e| e.date == date }.group_by { |e| [e.position_id, e.employee_id] }.each_value do |same_positions|
+          effort = same_positions.first
 
           table_data.push(
             data: [

@@ -85,8 +85,7 @@ describe("Authentication", () => {
 
       expect((await effortReport(token)).status).toBe(200);
       const res = await effortReport("garbage");
-      // Currently a 500, because AuthorizationError is not rescued. The status is left open on purpose.
-      expect(res.ok).toBe(false);
+      expect(res.status).toBe(401);
       expect(res.headers.get("content-type")).not.toContain("application/pdf");
     });
   });
