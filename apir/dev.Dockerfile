@@ -1,16 +1,16 @@
-FROM ruby:3.4
+FROM ruby:4.0
 
 ARG UID=1000
 ARG GID=1000
 
-ENV BUNDLER_VERSION=2.6.2
+ENV BUNDLER_VERSION=4.0.20
 
 RUN useradd -ms /bin/bash rails
 
 RUN wget -O /tmp/wait-for-it.sh https://raw.githubusercontent.com/vishnubob/wait-for-it/master/wait-for-it.sh
 RUN chmod +x /tmp/wait-for-it.sh
 
-RUN gem install bundler -v "2.6.2" --no-document
+RUN gem install bundler -v "4.0.20" --no-document
 RUN apt-get update && apt-get install -y mariadb-client
 
 WORKDIR /apir

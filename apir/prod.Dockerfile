@@ -1,6 +1,6 @@
-FROM ruby:3.4@sha256:91a3d72825fc895c2dc4a3216a5c354e67a6989ae1d009229bb6904d25ac9bf0
+FROM ruby:4.0@sha256:cac7ef0b451e3e19621bc7991f8dd0dd045f4ee57fe208ffbd2e23a9cfc38d49
 
-ENV BUNDLER_VERSION=2.6.2
+ENV BUNDLER_VERSION=4.0.20
 ENV RAILS_ENV=production
 ENV RACK_ENV=production
 
@@ -12,7 +12,7 @@ ENV GIT_SHA=$GIT_SHA GIT_BRANCH=$GIT_BRANCH BUILD_TIME=$BUILD_TIME
 RUN wget -O /tmp/wait-for-it.sh https://raw.githubusercontent.com/vishnubob/wait-for-it/master/wait-for-it.sh
 RUN chmod +x /tmp/wait-for-it.sh
 
-RUN gem install bundler -v "2.6.2" --no-document
+RUN gem install bundler -v "4.0.20" --no-document
 RUN apt-get update && apt-get install -y mariadb-client
 
 WORKDIR /apir
