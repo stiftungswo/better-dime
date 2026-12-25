@@ -582,7 +582,7 @@ DEPENDENCIES
   validates_timeliness (~> 8.0)
 
 RUBY VERSION
-   ruby 3.4.13p195
+  ruby 4.0.10p0
 
 BUNDLED WITH
-   2.6.2
+  4.0.20
