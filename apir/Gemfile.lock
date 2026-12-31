@@ -276,7 +276,7 @@ GEM
       timeout
     net-smtp (0.5.1)
       net-protocol
-    nio4r (2.7.5)
+    nio4r (2.8.1)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-musl)
@@ -327,7 +327,7 @@ GEM
       date
       stringio
     public_suffix (7.0.5)
-    puma (7.2.1)
+    puma (7.2.3)
       nio4r (~> 2.0)
     qr-bills (2.0.0)
       i18n (>= 1.8.3, < 2)
@@ -559,7 +559,7 @@ DEPENDENCIES
   prawn
   prawn-table
   pry-rails
-  puma (~> 7.0)
+  puma (~> 7.2)
   qr-bills
   rack-cors (~> 2.0)
   rails (~> 8.1.0)
